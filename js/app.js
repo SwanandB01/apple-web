@@ -371,7 +371,7 @@
   const configState = {
     basePrice: 1999,
     size: { value: "14-inch", price: 0 },
-    finish: { value: "Champagne Gold", color: "gold" },
+    finish: { value: "Space Black", image: "images/mbp-14-spaceblack.jpg" },
     chip: { value: "M5 (12-core)", price: 0 },
     memory: { value: "24GB", price: 0 },
     storage: { value: "1TB", price: 0 }
@@ -386,7 +386,14 @@
       configState.storage.price;
 
     configTotalPriceEl.textContent = formatCurrency(total);
-    configArtPreview.innerHTML = renderArt("macbook-pro", configState.finish.color);
+    configArtPreview.innerHTML = `
+      <img
+        class="config-product-photo"
+        src="${configState.finish.image}"
+        alt="MacBook Pro M5 in ${configState.finish.value}"
+        decoding="async"
+      >
+    `;
     configAddBagBtn.href =
       configState.size.value === "16-inch"
         ? "https://www.apple.com/shop/buy-mac/macbook-pro/16-inch"
@@ -419,7 +426,10 @@
     pill.classList.add("active");
 
     if (group === "finish") {
-      configState.finish = { value: pill.dataset.value, color: pill.dataset.color };
+      configState.finish = {
+        value: pill.dataset.value,
+        image: pill.dataset.imageSrc
+      };
     } else {
       configState[group] = {
         value: pill.dataset.value,
